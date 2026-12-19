@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="sc_power"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_power"
+        android:shortcutShortLabel="@string/sc_power_short"
+        android:shortcutLongLabel="@string/sc_power_long">
+        <intent
+            android:action="com.ccg.doujima.ACTION_QUICK_SHORTCUT"
+            android:targetPackage="com.ccg.doujima"
+            android:targetClass="com.ccg.doujima.QuickActionActivity">
+            <extra android:name="action_id" android:value="toggle_power" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sc_clash"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_clash"
+        android:shortcutShortLabel="@string/sc_clash_short"
+        android:shortcutLongLabel="@string/sc_clash_long">
+        <intent
+            android:action="com.ccg.doujima.ACTION_QUICK_SHORTCUT"
+            android:targetPackage="com.ccg.doujima"
+            android:targetClass="com.ccg.doujima.QuickActionActivity">
+            <extra android:name="action_id" android:value="clash" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sc_overdrive"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_overdrive"
+        android:shortcutShortLabel="@string/sc_od_short"
+        android:shortcutLongLabel="@string/sc_od_long">
+        <intent
+            android:action="com.ccg.doujima.ACTION_QUICK_SHORTCUT"
+            android:targetPackage="com.ccg.doujima"
+            android:targetClass="com.ccg.doujima.QuickActionActivity">
+            <extra android:name="action_id" android:value="overdrive" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sc_beacon"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_beacon"
+        android:shortcutShortLabel="@string/sc_bcn_short"
+        android:shortcutLongLabel="@string/sc_bcn_long">
+        <intent
+            android:action="com.ccg.doujima.ACTION_QUICK_SHORTCUT"
+            android:targetPackage="com.ccg.doujima"
+            android:targetClass="com.ccg.doujima.QuickActionActivity">
+            <extra android:name="action_id" android:value="toggle_beacon" />
+        </intent>
+    </shortcut>
+</shortcuts>

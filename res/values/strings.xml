@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Doujima1/2</string>
+    <string name="widget_label">Doujima1/2 Taktik Panel (4×2)</string>
+    <string name="widget_desc">Konfigüre edilebilir 4 butonlu CCG Doujima1/2 canlı kontrol widgetı</string>
+    <string name="sc_power_short">Işık Aç/Kapa</string>
+    <string name="sc_power_long">Doujima1/2 Uyandır / Kapat</string>
+    <string name="sc_clash_short">Darbe Flaş</string>
+    <string name="sc_clash_long">Anlık Koukaku Çarpışma Flaşı</string>
+    <string name="sc_od_short">Aşırı Güç</string>
+    <string name="sc_od_long">4 sn Aşırı Güç Patlaması</string>
+    <string name="sc_bcn_short">Kulis Feneri</string>
+    <string name="sc_bcn_long">Karanlık Kulis Bulucu Feneri</string>
+</resources>

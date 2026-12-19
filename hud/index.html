@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#09040B">
+  <title>CCG // DOUJIMA1/2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="hud-shell">
+    <!-- =====================================================================
+         ÜST SABİT DURUM ÇUBUĞU
+         ===================================================================== -->
+    <header class="hud-topbar">
+      <div class="hud-brand">
+        <div class="avatar-frame" aria-hidden="true">
+          <img id="avatar-img" class="avatar-img" data-asset="amon.webp" src="/assets/amon.webp"
+               alt="" width="44" height="44" fetchpriority="high" decoding="async">
+          <svg class="avatar-fallback" viewBox="0 0 48 48" fill="none">
+            <rect x="2" y="2" width="44" height="44" stroke="#8D96A5" stroke-width="1.5"/>
+            <path d="M24 8v32M14 19h20" stroke="#CFD6E1" stroke-width="2.6"/>
+            <circle cx="24" cy="19" r="3" fill="#E50914"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title">
+            <svg class="ccg-cross" viewBox="0 0 20 24" aria-hidden="true">
+              <path d="M9 1h2v7h6v2h-6v13H9V10H3V8h6V1z" fill="currentColor"/>
+            </svg>
+            <span>DOUJIMA1/2</span>
+          </div>
+          <div class="brand-sub mono">CCG • KOUKAKU • K. AMON</div>
+        </div>
+      </div>
+
+      <div class="hud-pills">
+        <div id="batt-pill" class="hud-pill batt-pill" title="4S Li-ion Batarya">
+          <svg class="pill-ico" viewBox="0 0 24 14" aria-hidden="true">
+            <rect x="1" y="2" width="19" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="21" y="4.5" width="2" height="5" rx="0.6" fill="currentColor"/>
+            <rect id="batt-fill-svg" x="3" y="4" width="12" height="6" rx="0.6" fill="currentColor"/>
+          </svg>
+          <span id="batt-pill-text" class="mono">--.-V</span>
+        </div>
+        <div id="ws-pill" class="hud-pill link-pill offline" role="status" aria-live="polite">
+          <span class="link-dot"></span>
+          <span id="ws-pill-text" class="mono">BAĞLANIYOR</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         CANLI DOUJIMA ÇEKİRDEK ÖNİZLEME
+         ===================================================================== -->
+    <section class="core-stage" aria-label="Canlı Doujima1/2 Durumu">
+      <div class="stage-backdrop" aria-hidden="true">
+        <img id="hero-dormant" class="stage-img stage-img-dormant"
+             data-asset="amon_rain_dormant.webp" src="/assets/amon_rain_dormant.webp"
+             alt="" width="640" height="400" decoding="async">
+        <img id="hero-awake" class="stage-img stage-img-awake"
+             data-asset="amon_rain_awake.webp" src="/assets/amon_rain_awake.webp"
+             alt="" width="640" height="400" fetchpriority="high" decoding="async">
+        <div class="stage-scrim"></div>
+      </div>
+
+      <div class="stage-content">
+        <div class="stage-top-row">
+          <div class="stage-badges">
+            <span id="state-badge" class="tac-badge badge-crimson mono">AÇIK</span>
+            <span id="mode-badge" class="tac-badge mono">KALP ATIŞI</span>
+            <span id="lock-badge" class="tac-badge badge-amber mono" hidden>DOKUNMATİK KİLİTLİ</span>
+            <span id="event-badge" class="tac-badge badge-alert mono" hidden>DARBE</span>
+          </div>
+          <div class="stage-pct mono">
+            <span id="hud-pct">0.0</span><span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="doujima-rig" id="doujima-rig">
+          <div class="doujima-halo" id="doujima-halo"></div>
+          <svg class="doujima-svg" viewBox="0 0 540 96" role="img" aria-label="Doujima1/2 Çekirdeği">
+            <defs>
+              <linearGradient id="shaftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#D8DEE9"/>
+                <stop offset="50%" stop-color="#9BA4B5"/>
+                <stop offset="100%" stop-color="#C8D0DC"/>
+              </linearGradient>
+              <linearGradient id="coreBase" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2B070B"/>
+                <stop offset="35%" stop-color="#5E0811"/>
+                <stop offset="70%" stop-color="#300509"/>
+                <stop offset="100%" stop-color="#160306"/>
+              </linearGradient>
+              <linearGradient id="coreGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FF384F"/>
+                <stop offset="45%" stop-color="#E50914"/>
+                <stop offset="100%" stop-color="#78000A"/>
+              </linearGradient>
+              <clipPath id="coreClip"><rect x="44" y="16" width="234" height="64" rx="14"/></clipPath>
+            </defs>
+            <rect x="274" y="42" width="248" height="12" rx="3" fill="url(#shaftGrad)" stroke="#232833" stroke-width="1"/>
+            <g fill="#B30D19" opacity="0.88">
+              <polygon points="294,42 308,42 298,54 284,54"/>
+              <polygon points="342,42 356,42 346,54 332,54"/>
+              <polygon points="396,42 414,42 402,54 384,54"/>
+              <polygon points="452,42 468,42 456,54 440,54"/>
+              <polygon points="498,42 522,42 522,54 488,54"/>
+            </g>
+            <rect x="270" y="34" width="10" height="28" rx="2" fill="#8D96A5" stroke="#1E232D" stroke-width="1.2"/>
+            <rect x="44" y="16" width="234" height="64" rx="14" fill="url(#coreBase)" stroke="#481119" stroke-width="1.5"/>
+            <image href="/assets/doujima_core.webp" x="44" y="16" width="234" height="64"
+                   preserveAspectRatio="xMidYMid slice" clip-path="url(#coreClip)"
+                   id="core-art-img" opacity="0.45"/>
+            <g id="core-glow-layer" clip-path="url(#coreClip)" opacity="0.25">
+              <rect x="44" y="16" width="234" height="64" fill="url(#coreGlow)" opacity="0.72"/>
+              <path d="M52 38 Q92 24 128 40 T202 32 T270 46" stroke="#FF7585" stroke-width="2.4" fill="none" opacity="0.9"/>
+              <path d="M56 58 Q104 72 146 52 T218 62 T268 48" stroke="#FF2B42" stroke-width="2" fill="none" opacity="0.85"/>
+              <path d="M74 24 L112 46 L94 72 M152 22 L182 50 L166 76 M216 20 L246 46 L232 74"
+                    stroke="#FFB3BC" stroke-width="1.3" fill="none" opacity="0.75"/>
+            </g>
+            <line x1="122" y1="16" x2="122" y2="80" stroke="#120305" stroke-width="4.5"/>
+            <line x1="200" y1="16" x2="200" y2="80" stroke="#120305" stroke-width="4.5"/>
+            <ellipse cx="272" cy="48" rx="9" ry="31" fill="#2A050A" stroke="#6B101C" stroke-width="1.3"/>
+            <rect x="44" y="16" width="234" height="64" rx="14" fill="none" stroke="rgba(255,60,80,0.45)" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <!-- Canlı Koreografi / RC Öfke Bildirim Şeridi -->
+        <div id="choreo-live-banner" class="live-strip" hidden>
+          <span id="choreo-live-text" class="mono">SAHNE AKIŞI: ADIM 1/4</span>
+          <button type="button" id="btn-choreo-stop-top" class="btn-chip">DURDUR</button>
+        </div>
+
+        <div class="wave-wrap">
+          <canvas id="wave-canvas" width="520" height="46" aria-label="Canlı Işık Grafiği"></canvas>
+          <div class="wave-meta mono">
+            <span>PWM <strong id="hud-raw">0</strong>/<span id="hud-maxd">8191</span></span>
+            <span><strong id="hud-freq">9000</strong>Hz</span>
+            <span>ÖFKE <strong id="hud-rage">%0</strong></span>
+            <span>AÇI <strong id="hud-tilt">0°</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4 SADE ANA SEKME
+         ===================================================================== -->
+    <nav class="tab-bar" role="tablist" aria-label="Ana Bölümler">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true"
+              aria-controls="panel-control" id="tab-control" data-tab="control">
+        <span class="tab-code mono">01</span>
+        <span>KONTROL</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false"
+              aria-controls="panel-sensors" id="tab-sensors" data-tab="sensors">
+        <span class="tab-code mono">02</span>
+        <span>HAREKET</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false"
+              aria-controls="panel-pwm" id="tab-pwm" data-tab="pwm">
+        <span class="tab-code mono">03</span>
+        <span>PWM AYAR</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false"
+              aria-controls="panel-system" id="tab-system" data-tab="system">
+        <span class="tab-code mono">04</span>
+        <span>SİSTEM</span>
+      </button>
+    </nav>
+
+    <main class="hud-main">
+      <!-- ===================================================================
+           SEKME 1: IŞIK & SAHNE (Günlük Kullanım — Sade ve Anlaşılır)
+           =================================================================== -->
+      <section id="panel-control" class="tab-panel active" role="tabpanel" aria-labelledby="tab-control">
+        <!-- Hızlı Aksiyonlar -->
+        <div class="action-hero-grid">
+          <button type="button" id="btn-power" class="btn-awaken active">
+            <span class="btn-awaken-dot"></span>
+            <span class="btn-awaken-label">
+              <strong id="btn-power-title">IŞIK AÇIK (UYANDIRILDI)</strong>
+              <small id="btn-power-sub">Kapatmak için dokun</small>
+            </span>
+          </button>
+          <button type="button" id="btn-clash" class="btn-tactical btn-crimson">
+            <strong>DARBE FLAŞ</strong>
+            <small>Anlık çarpışma</small>
+          </button>
+          <button type="button" id="btn-overdrive" class="btn-tactical btn-pine">
+            <strong>AŞIRI GÜÇ</strong>
+            <small>4 sn tam parlama</small>
+          </button>
+        </div>
+
+        <!-- Hızlı Dokunmatik Kilidi + Karanlık Kulis Bulucu Kartı -->
+        <div class="card card-compact">
+          <div class="switch-row">
+            <div>
+              <label for="cfg-touchLocked" class="ctrl-label">Dokunmatik Sap Kilidi (TTP223)</label>
+              <p class="ctrl-hint"><strong>Ne işe yarar?</strong> Kalabalıkta veya dövüş pozu verirken sap üzerindeki dokunmatik sensöre yanlışlıkla değip ışığı kapatmanı veya mod değiştirmeni engeller.</p>
+            </div>
+            <input type="checkbox" role="switch" id="cfg-touchLocked" class="tac-switch">
+          </div>
+
+          <div class="switch-row divider-top">
+            <div>
+              <label for="btn-beacon-toggle" class="ctrl-label">Fuar Karanlık Kulis Bulucu (Sinyal Feneri)</label>
+              <p class="ctrl-hint"><strong>Ne işe yarar?</strong> Karanlık kuliste veya masada prop'u koyduğun yeri anında bulmak için ışık kapalı olsa bile her 1.2 saniyede 3 keskin kırmızı acil flaş çakar.</p>
+            </div>
+            <input type="checkbox" role="switch" id="btn-beacon-toggle" class="tac-switch">
+          </div>
+        </div>
+
+        <!-- Işık Modları -->
+        <div class="card">
+          <div class="card-head">
+            <h2>1. IŞIK MODU SEÇ</h2>
+            <span class="mono muted">ANINDA DEĞİŞİR</span>
+          </div>
+          <p class="section-guide">Quinque'nin nasıl yanmasını istediğini aşağıdan seç. Seçtiğin moda göre alttaki hız ayarı otomatik güncellenir.</p>
+          <div class="mode-grid" id="mode-grid">
+            <button type="button" class="mode-card" data-mode="0">
+              <span class="mode-tag mono">MOD 1</span>
+              <strong>Lub-Dub Kalp Atışı</strong>
+              <small>Gerçek kalp gibi çift vuruşlu canlı kızıl nabız</small>
+            </button>
+            <button type="button" class="mode-card" data-mode="1">
+              <span class="mode-tag mono">MOD 2</span>
+              <strong>Kagune Nefesi</strong>
+              <small>Yavaşça yükselip alçalan yumuşak nefes dalgası</small>
+            </button>
+            <button type="button" class="mode-card" data-mode="2">
+              <span class="mode-tag mono">MOD 3</span>
+              <strong>Kararsız RC</strong>
+              <small>Öfkeli, titreyen ve arada parlayan kagune enerjisi</small>
+            </button>
+            <button type="button" class="mode-card" data-mode="3">
+              <span class="mode-tag mono">MOD 4</span>
+              <strong>Sabit Işık</strong>
+              <small>Fotoğraf ve video çekimi için hiç değişmeyen sabit güç</small>
+            </button>
+            <button type="button" class="mode-card mode-card-wide" data-mode="4">
+              <span class="mode-tag mono">MOD 5</span>
+              <strong>Gizli Savaş (Stealth)</strong>
+              <small>Sabit tutarken çok kısık/kapalı bekler — mızrağı savurduğunda veya vurduğunda anında alevlenir</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sade Temel Ayarlar -->
+        <div class="card">
+          <div class="card-head">
+            <h2>2. PARLAKLIK VE HIZ AYARLARI</h2>
+            <span class="mono muted">OTOMATİK KAYDEDİLİR</span>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-maxBrightnessPct">En Yüksek Parlaklık</label>
+              <span class="mono val-readout" id="val-maxBrightnessPct">%85</span>
+            </div>
+            <p class="ctrl-hint">LED şeridin normal modlarda çıkabileceği en yüksek güç. Geceleri %50–70, gündüz/sahne için %90–100 idealdir.</p>
+            <input type="range" id="cfg-maxBrightnessPct" min="1" max="100" step="1" value="85">
+          </div>
+
+          <div class="slider-group" id="group-bpm">
+            <div class="slider-head">
+              <label for="cfg-heartBpm">Kalp Atışı Hızı (BPM)</label>
+              <span class="mono val-readout" id="val-heartBpm">65 BPM</span>
+            </div>
+            <p class="ctrl-hint">Dakikadaki kalp atışı sayısı. 55–70 sakin tehditkâr, 110+ heyecanlı savaş ritmi verir.</p>
+            <input type="range" id="cfg-heartBpm" min="35" max="160" step="1" value="65">
+          </div>
+
+          <div class="slider-group" id="group-breath" hidden>
+            <div class="slider-head">
+              <label for="cfg-breathPeriodSec">Nefes Süresi</label>
+              <span class="mono val-readout" id="val-breathPeriodSec">3.8 sn</span>
+            </div>
+            <p class="ctrl-hint">Bir nefesin yanıp sönme süresi. Değer büyüdükçe daha yavaş ve ağır nefes alır.</p>
+            <input type="range" id="cfg-breathPeriodSec" min="1.0" max="10.0" step="0.1" value="3.8">
+          </div>
+
+          <div class="slider-group" id="group-flicker" hidden>
+            <div class="slider-head">
+              <label for="cfg-flickerIntensity">Titreşim / Patlama Şiddeti</label>
+              <span class="mono val-readout" id="val-flickerIntensity">%55</span>
+            </div>
+            <p class="ctrl-hint">Kararsız RC modunun ne kadar çılgın titreyeceğini belirler.</p>
+            <input type="range" id="cfg-flickerIntensity" min="0" max="1" step="0.01" value="0.55">
+          </div>
+
+          <div class="switch-row divider-top">
+            <div>
+              <label for="cfg-fullOffAtZero" class="ctrl-label">Nabız Dibinde Tam Karanlık Olsun</label>
+              <p class="ctrl-hint"><strong>Kapalıysa:</strong> Işık tamamen sönmez, alttaki "Köz Tabanı" kadar kızıl parlar. <strong>Açıksa:</strong> Her döngü dibinde ışık sıfıra inip tamamen kararır.</p>
+            </div>
+            <input type="checkbox" role="switch" id="cfg-fullOffAtZero" class="tac-switch">
+          </div>
+
+          <div class="slider-group" id="group-ember">
+            <div class="slider-head">
+              <label for="cfg-emberFloorPct">Köz Tabanı (En Kısık Seviye)</label>
+              <span class="mono val-readout" id="val-emberFloorPct">%2.5</span>
+            </div>
+            <p class="ctrl-hint">Nabız veya nefes en dibe indiğinde kalan loş kor parıltısı.</p>
+            <input type="range" id="cfg-emberFloorPct" min="0.1" max="25" step="0.1" value="2.5">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-ignitionRampMs">Açılış / Kapanış Yumuşaklığı</label>
+              <span class="mono val-readout" id="val-ignitionRampMs">900 ms</span>
+            </div>
+            <p class="ctrl-hint">Quinque açılıp kapanırken ışığın ne kadar sürede yumuşakça yükselip söneceği.</p>
+            <input type="range" id="cfg-ignitionRampMs" min="150" max="3000" step="50" value="900">
+          </div>
+        </div>
+
+        <!-- 3 Kişisel Kayıt Slotu + Hazır Profiller -->
+        <div class="card">
+          <div class="card-head">
+            <h2>3. KİŞİSEL KAYIT SLOTLARI (3 ADET)</h2>
+            <span class="mono muted">KALICI HAFIZA</span>
+          </div>
+          <p class="section-guide">Şu an beğendiğin tüm ışık, hız, RC Öfke ve sensör ayarlarını bu 3 slottan birine isim vererek kaydet; etkinlikte tek tıkla geri çağır.</p>
+
+          <div class="slot-list" id="slot-list">
+            <div class="slot-row" data-slot="0">
+              <div class="slot-top">
+                <input type="text" id="slot-name-0" class="slot-input" maxlength="20" value="Özel 1" aria-label="Slot 1 Adı">
+                <span id="slot-meta-0" class="mono muted slot-meta">Boş</span>
+              </div>
+              <div class="slot-actions">
+                <button type="button" class="btn-mini btn-pine" data-slot-load="0">YÜKLE</button>
+                <button type="button" class="btn-mini btn-neutral" data-slot-save="0">MEVCUT AYARI KAYDET</button>
+              </div>
+            </div>
+            <div class="slot-row" data-slot="1">
+              <div class="slot-top">
+                <input type="text" id="slot-name-1" class="slot-input" maxlength="20" value="Özel 2" aria-label="Slot 2 Adı">
+                <span id="slot-meta-1" class="mono muted slot-meta">Boş</span>
+              </div>
+              <div class="slot-actions">
+                <button type="button" class="btn-mini btn-pine" data-slot-load="1">YÜKLE</button>
+                <button type="button" class="btn-mini btn-neutral" data-slot-save="1">MEVCUT AYARI KAYDET</button>
+              </div>
+            </div>
+            <div class="slot-row" data-slot="2">
+              <div class="slot-top">
+                <input type="text" id="slot-name-2" class="slot-input" maxlength="20" value="Özel 3" aria-label="Slot 3 Adı">
+                <span id="slot-meta-2" class="mono muted slot-meta">Boş</span>
+              </div>
+              <div class="slot-actions">
+                <button type="button" class="btn-mini btn-pine" data-slot-load="2">YÜKLE</button>
+                <button type="button" class="btn-mini btn-neutral" data-slot-save="2">MEVCUT AYARI KAYDET</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="sub-drawer">
+            <summary>Hazır Fabrika Profillerini Göster (Sahne / Fotoğraf / Düello / Eko)</summary>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-preset="stage">
+                <strong>SAHNE ŞOVU</strong>
+                <span>%100 • Kalp + RC Öfke + 14-bit</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="photo">
+                <strong>FOTOĞRAF / VİDEO</strong>
+                <span>%85 Sabit • 9000Hz • IMU Kapalı</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="duel">
+                <strong>DÜELLO</strong>
+                <span>Gizli Mod • Hassas Darbe + Öfke</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="eco">
+                <strong>EKO MODU</strong>
+                <span>%45 Nefes • Tam Karanlık • Pil Dostu</span>
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Sahne Koreografi Zamanlayıcısı -->
+        <div class="card">
+          <div class="card-head">
+            <h2>4. SAHNE KOREOGRAFİ ZAMANLAYICISI</h2>
+            <span id="choreo-badge" class="tac-badge mono">HAZIR</span>
+          </div>
+          <p class="section-guide">Yarışma sahnesi, Reels/TikTok videosu veya zamanlayıcılı fotoğraf çekimi için otomatik adım adım ışık senaryosu oynatır. Telefon bağlantısı kopsa bile ESP32 senaryoyu tamamlar.</p>
+
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-choreo-tpl="deploy">
+              <strong>Çantadan Çıkış (12 sn)</strong>
+              <span>Karanlık → Uyanış → Darbe → Kalp → Aşırı Güç</span>
+            </button>
+            <button type="button" class="preset-btn" data-choreo-tpl="duel">
+              <strong>Yağmur Düellosu (20 sn)</strong>
+              <span>Nefes → Kararsız RC → Darbe → Kalp → Sönüm</span>
+            </button>
+            <button type="button" class="preset-btn mode-card-wide" data-choreo-tpl="photo5">
+              <strong>Fotoğrafçı 5 sn Geri Sayım + Poz (11 sn)</strong>
+              <span>5 sn karanlık (telefonu cebe koy) → Darbe Flaş → 5 sn %100 Sabit Poz</span>
+            </button>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <label for="choreo-loop" class="ctrl-label">Senaryoyu Sürekli Tekrarla (Döngü)</label>
+              <p class="ctrl-hint">Açıksa son adım bitince otomatik 1. adıma döner.</p>
+            </div>
+            <input type="checkbox" role="switch" id="choreo-loop" class="tac-switch">
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-choreo-start" class="btn-tactical btn-crimson">
+              <strong>KOREOGRAFİYİ BAŞLAT</strong>
+              <small id="choreo-total-sec">Toplam 12.0 sn</small>
+            </button>
+            <button type="button" id="btn-choreo-stop" class="btn-tactical btn-neutral">
+              <strong>DURDUR</strong>
+              <small>Normal moda dön</small>
+            </button>
+          </div>
+
+          <details class="sub-drawer">
+            <summary>Koreografi Adımlarını Kendin Düzenle (6 Adım)</summary>
+            <div id="choreo-steps-editor" class="choreo-editor"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SEKME 2: HAREKET, RC ÖFKE & SAVAŞ DURUŞU
+           =================================================================== -->
+      <section id="panel-sensors" class="tab-panel" role="tabpanel" aria-labelledby="tab-sensors" hidden>
+        <div class="art-banner">
+          <img class="art-banner-img" data-asset="screenshot_20261020_163744_mpv.webp"
+               src="/assets/screenshot_20261020_163744_mpv.webp"
+               alt="Doujima1/2 Hareket ve Öfke" width="640" height="400"
+               fetchpriority="low" loading="lazy" decoding="async">
+          <div class="art-banner-overlay">
+            <span class="mono">MPU6050 HAREKET ZEKÂSI</span>
+            <strong>RC ÖFKE, SAVAŞ DURUŞU &amp; DARBE</strong>
+          </div>
+        </div>
+
+        <!-- RC Öfke / Isınma Sistemi -->
+        <div class="card">
+          <div class="card-head">
+            <h2>RC ÖFKE / ISINMA SİSTEMİ</h2>
+            <span id="rage-badge" class="tac-badge mono">SAKİN %0</span>
+          </div>
+          <p class="section-guide"><strong>Ne işe yarar?</strong> Doujima1/2'yi salladıkça ve darbe vurdukça alttaki Öfke barı dolar. Öfke yükseldikçe kalp atışı otomatik hızlanır, ışık kızgınlaşır ve titremeye başlar; hareketsiz kalınca yavaşça soğur.</p>
+
+          <div class="switch-row">
+            <div>
+              <label for="cfg-rageEnabled" class="ctrl-label">RC Öfke Sistemini Aktif Et</label>
+              <p class="ctrl-hint">Açıkken her savurma ve çarpışma öfkeyi yükseltir.</p>
+            </div>
+            <input type="checkbox" role="switch" id="cfg-rageEnabled" class="tac-switch">
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span>ANLIK RC ÖFKE SEVİYESİ</span>
+              <span class="mono"><strong id="meter-rage-val">%0</strong></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-crimson" id="bar-rage"></div>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-rageMaxBpm">Öfke %100 Olunca Kalp Hızı</label>
+              <span class="mono val-readout" id="val-rageMaxBpm">145 BPM</span>
+            </div>
+            <p class="ctrl-hint">Öfke dolduğunda kalp atışının çıkacağı en yüksek hız.</p>
+            <input type="range" id="cfg-rageMaxBpm" min="90" max="160" step="1" value="145">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-rageCoolSec">Soğuma Süresi</label>
+              <span class="mono val-readout" id="val-rageCoolSec">14 sn</span>
+            </div>
+            <p class="ctrl-hint">Hareket etmediğinde öfkenin %100'den %0'a kaç saniyede ineceği.</p>
+            <input type="range" id="cfg-rageCoolSec" min="4" max="40" step="1" value="14">
+          </div>
+        </div>
+
+        <!-- Savaş Duruşu Açı Algılama -->
+        <div class="card">
+          <div class="card-head">
+            <h2>SAVAŞ DURUŞU AÇI ALGILAMA</h2>
+            <span id="stance-badge" class="tac-badge mono">SAVAŞ DURUŞU</span>
+          </div>
+          <p class="section-guide"><strong>Ne işe yarar?</strong> Mızrağı omuzda veya yere dik taşırken ışığı otomatik loş köz moduna indirir; iki elinle öne doğru savaş pozisyonuna aldığında eller serbest şekilde anında tam güce uyandırır.</p>
+
+          <div class="switch-row">
+            <div>
+              <label for="cfg-stanceEnabled" class="ctrl-label">Açıya Göre Otomatik Uyanış</label>
+              <p class="ctrl-hint">MPU6050 sensörü bağlıyken çalışır.</p>
+            </div>
+            <input type="checkbox" role="switch" id="cfg-stanceEnabled" class="tac-switch">
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span>MEVCUT EĞİM AÇISI (0°=DİNLENME • 90°=SAVAŞ)</span>
+              <span class="mono"><strong id="meter-tilt-val">0.0°</strong> <span class="muted">(EŞİK <span id="meter-tilt-thr">48</span>°)</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-pine" id="bar-tilt"></div>
+              <div class="bar-marker" id="marker-tilt"></div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-capture-rest" class="btn-tactical btn-pine btn-full">
+            <strong>ŞU ANKİ TUTUŞU "DİNLENME POZİSYONU" YAP</strong>
+            <small>Mızrağı dik/taşıma pozisyonunda tut ve bir kez dokun (sensörün yönü fark etmez)</small>
+          </button>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-stanceAngleDeg">Uyanma Açısı Eşiği</label>
+              <span class="mono val-readout" id="val-stanceAngleDeg">48°</span>
+            </div>
+            <p class="ctrl-hint">Dinlenme açından kaç derece eğince savaş moduna geçsin? (45°–55° çoğu tutuş için en doğal değerdir.)</p>
+            <input type="range" id="cfg-stanceAngleDeg" min="20" max="75" step="1" value="48">
+          </div>
+        </div>
+
+        <!-- MPU6050 Savurma & Darbe -->
+        <div class="card">
+          <div class="card-head">
+            <h2>SAVURMA &amp; ÇARPIŞMA SENSÖRÜ</h2>
+            <span id="mpu-status-badge" class="tac-badge mono">KONTROL EDİLİYOR</span>
+          </div>
+          <p class="section-guide"><strong>Nasıl ayarlanır?</strong> Aşağıdaki iki canlı çubukta beyaz çizgi tetikleme eşiğidir. Mızrağı normal sallayıp hafifçe vur; çubuk beyaz çizgiyi geçtiğinde ışık tepki verir.</p>
+
+          <div class="switch-row">
+            <div>
+              <label for="cfg-imuEnabled" class="ctrl-label">Savurma ve Çarpışma Tepkisi</label>
+              <p class="ctrl-hint">Fotoğraf çekerken yanlış flaş olmasın diye kapatabilirsin.</p>
+            </div>
+            <input type="checkbox" role="switch" id="cfg-imuEnabled" class="tac-switch" checked>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span>SAVURMA HIZI</span>
+              <span class="mono"><strong id="meter-sw-val">0.0</strong> °/s <span class="muted">(EŞİK <span id="meter-sw-thr">130</span>)</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-pine" id="bar-swing"></div>
+              <div class="bar-marker" id="marker-swing"></div>
+            </div>
+            <canvas id="spark-swing" class="spark-canvas" width="480" height="40" aria-label="Savurma Grafiği"></canvas>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span>ÇARPIŞMA DARBESİ</span>
+              <span class="mono"><strong id="meter-imp-val">0.00</strong> G <span class="muted">(EŞİK <span id="meter-imp-thr">2.6</span>G)</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-crimson" id="bar-impact"></div>
+              <div class="bar-marker" id="marker-impact"></div>
+            </div>
+            <canvas id="spark-impact" class="spark-canvas" width="480" height="40" aria-label="Darbe Grafiği"></canvas>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-cal-imu" class="btn-tactical btn-pine">
+              <strong>SIFIR KALİBRASYONU (1 sn)</strong>
+              <small>Sabit tut, sensörü sıfırla</small>
+            </button>
+            <button type="button" id="btn-clash-2" class="btn-tactical btn-crimson">
+              <strong>DARBE TEST ET</strong>
+              <small>Flaş ve sönümü gör</small>
+            </button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-swingThreshold">Savurma Eşiği (Ne kadar hızlı sallayınca parlasın?)</label>
+              <span class="mono val-readout" id="val-swingThreshold">130 °/s</span>
+            </div>
+            <input type="range" id="cfg-swingThreshold" min="20" max="600" step="5" value="130">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-clashThreshold">Çarpışma Eşiği (Ne kadar sert vurunca flaş çaksın?)</label>
+              <span class="mono val-readout" id="val-clashThreshold">2.60 G</span>
+            </div>
+            <input type="range" id="cfg-clashThreshold" min="0.8" max="8.0" step="0.1" value="2.6">
+          </div>
+
+          <details class="sub-drawer">
+            <summary>İnce Darbe ve Yedek Sensör Ayarları (Çarpan, Süre, GPIO 26)</summary>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="cfg-swingBoostGain">Savurma Parlaklık Çarpanı</label>
+                <span class="mono val-readout" id="val-swingBoostGain">0.80×</span>
+              </div>
+              <input type="range" id="cfg-swingBoostGain" min="0" max="1.5" step="0.05" value="0.8">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="cfg-clashPeakPct">Çarpışma Flaş Tepe Gücü</label>
+                <span class="mono val-readout" id="val-clashPeakPct">%100</span>
+              </div>
+              <input type="range" id="cfg-clashPeakPct" min="20" max="100" step="1" value="100">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="cfg-clashDecayMs">Flaş Sönme Süresi</label>
+                <span class="mono val-readout" id="val-clashDecayMs">420 ms</span>
+              </div>
+              <input type="range" id="cfg-clashDecayMs" min="80" max="2000" step="20" value="420">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="cfg-clashCooldownMs">Çift Tetikleme Koruması (Cooldown)</label>
+                <span class="mono val-readout" id="val-clashCooldownMs">280 ms</span>
+              </div>
+              <input type="range" id="cfg-clashCooldownMs" min="80" max="1500" step="20" value="280">
+            </div>
+            <div class="switch-row divider-top">
+              <div>
+                <label for="cfg-vibSwitchEnabled" class="ctrl-label">GPIO 26 Mekanik Titreşim Anahtarı</label>
+                <p class="ctrl-hint">MPU6050'ye ek/yedek olarak 2 kablolu mekanik darbe anahtarı bağlıysa aç.</p>
+              </div>
+              <input type="checkbox" role="switch" id="cfg-vibSwitchEnabled" class="tac-switch">
+            </div>
+          </details>
+        </div>
+
+        <!-- Opsiyonel BLE Yakınlık (Açılır Kutu) -->
+        <div class="card card-compact">
+          <details class="sub-drawer sub-drawer-clean">
+            <summary><strong>Opsiyonel: BLE Yakınlık Aydınlatması</strong> — <span id="ble-status-badge" class="mono muted">KAPALI</span></summary>
+            <p class="ctrl-hint">Telefonun veya akıllı saatin Doujima1/2'ye yaklaştıkça ışığın kendiliğinden parlamasını sağlar (varsayılan kapalıdır).</p>
+            <div class="switch-row">
+              <div>
+                <label for="cfg-bleEnabled" class="ctrl-label">BLE Yakınlık Taramasını Aç</label>
+              </div>
+              <input type="checkbox" role="switch" id="cfg-bleEnabled" class="tac-switch">
+            </div>
+            <div class="input-row">
+              <div class="field-grow">
+                <label for="cfg-bleTarget" class="ctrl-label">Hedef Cihaz Adı veya MAC</label>
+                <input type="text" id="cfg-bleTarget" maxlength="32" placeholder="örn. Galaxy Watch veya AA:BB:CC:DD:EE:FF" autocomplete="off">
+              </div>
+              <button type="button" id="btn-save-ble" class="btn-small btn-pine">UYGULA</button>
+            </div>
+            <div class="ble-telemetry mono">
+              <div>RSSI: <strong id="ble-rssi-val">-- dBm</strong></div>
+              <div>YAKINLIK: <strong id="ble-fac-val">%100</strong></div>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-pine" id="bar-ble"></div></div>
+            <div class="slider-group">
+              <div class="slider-head"><label for="cfg-bleRssiFar">Uzak Eşiği (%0)</label><span class="mono val-readout" id="val-bleRssiFar">-88 dBm</span></div>
+              <input type="range" id="cfg-bleRssiFar" min="-105" max="-60" step="1" value="-88">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><label for="cfg-bleRssiNear">Yakın Eşiği (%100)</label><span class="mono val-readout" id="val-bleRssiNear">-52 dBm</span></div>
+              <input type="range" id="cfg-bleRssiNear" min="-80" max="-25" step="1" value="-52">
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SEKME 3: PWM & MOSFET AYARI (3 Adımlı Kolay Rehber)
+           =================================================================== -->
+      <section id="panel-pwm" class="tab-panel" role="tabpanel" aria-labelledby="tab-pwm" hidden>
+        <div class="art-banner">
+          <img class="art-banner-img" data-asset="amons_doujima.webp"
+               src="/assets/amons_doujima.webp"
+               alt="PWM ve MOSFET Ayarı" width="640" height="360"
+               fetchpriority="low" loading="lazy" decoding="async">
+          <div class="art-banner-overlay">
+            <span class="mono">IRLZ44NPbF-VB • GPIO 18</span>
+            <strong>KAMERA &amp; KARANLIK ODA PWM AYARI</strong>
+          </div>
+        </div>
+
+        <div class="guide-callout">
+          <strong>3 Adımda Mükemmel LED Ayarı:</strong>
+          <ol>
+            <li>Devrede taktığın <strong>Gate direncini</strong> seç (110Ω veya 220Ω).</li>
+            <li>Kullanımına uygun <strong>PWM Profilini</strong> seç (çoğu durumda 9000 Hz veya 3600 Hz).</li>
+            <li>Karanlık odada <strong>Ölü Bölgeyi Sabit Tut</strong>'a basıp LED'in zar zor kızardığı ilk tick'i <code>-1/+1</code> ile bul.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>ADIM 1: GATE DİRENCİNİ SEÇ</h2>
+            <span class="mono muted">OTOMATİK KALİBRASYON</span>
+          </div>
+          <p class="section-guide">ESP32 GPIO 18 ile MOSFET arasına taktığın direnç değerini seçince, MOSFET açılış gecikmesi otomatik hesaplanır.</p>
+          <div class="seg-control" role="group" aria-label="Gate Direnci">
+            <button type="button" class="seg-btn active" data-res="0">
+              <strong>110Ω (2× 220Ω Paralel)</strong>
+              <span class="mono">Önerilen • ~1.6 µs hızlı açılış</span>
+            </button>
+            <button type="button" class="seg-btn" data-res="1">
+              <strong>220Ω (Tek Direnç)</strong>
+              <span class="mono">Klasik • ~2.8 µs açılış</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>ADIM 2: KAMERA / SAHNE PROFİLİ</h2>
+            <span class="mono muted">TİTREMESİZ PWM</span>
+          </div>
+          <div class="profile-grid" id="profile-grid">
+            <button type="button" class="profile-card" data-prof="0">
+              <div class="prof-top"><strong>13-bit • 9000 Hz</strong><span class="mono">FOTOĞRAF &amp; VİDEO EN İYİSİ</span></div>
+              <small>Tüm kamera enstantanelerinde (1/24 .. 1/3000s) siyah çizgi/bant oluşmasını engeller</small>
+              <span class="prof-spec mono">0–8191 adım • Ölü Bölge 115 / 180</span>
+            </button>
+            <button type="button" class="profile-card" data-prof="1">
+              <div class="prof-top"><strong>14-bit • 3600 Hz</strong><span class="mono">SAHNE EN AKICI</span></div>
+              <small>16.384 adım ile karanlıkta nefes ve kalp atışını ipek gibi akıcı yapar</small>
+              <span class="prof-spec mono">0–16383 adım • Ölü Bölge 92 / 145</span>
+            </button>
+            <button type="button" class="profile-card" data-prof="2">
+              <div class="prof-top"><strong>13-bit • 7200 Hz</strong><span class="mono">240 FPS AĞIR ÇEKİM</span></div>
+              <small>Telefonla ağır çekim (slow-motion) video çekerken pürüzsüz görüntü verir</small>
+              <span class="prof-spec mono">0–8191 adım • Ölü Bölge 92 / 145</span>
+            </button>
+            <button type="button" class="profile-card" data-prof="3">
+              <div class="prof-top"><strong>13-bit • 5000 Hz</strong><span class="mono">SIFIR JİTTER</span></div>
+              <small>ESP32 saat bölücüsü tam bölündüğü için maksimum frekans kararlılığı sağlar</small>
+              <span class="prof-spec mono">0–8191 adım • Ölü Bölge 80 / 95</span>
+            </button>
+            <button type="button" class="profile-card" data-prof="4">
+              <div class="prof-top"><strong>12-bit • 3000 Hz</strong><span class="mono">SERİN &amp; DENGELİ</span></div>
+              <small>MOSFET'i en serin tutan klasik dengeli profil</small>
+              <span class="prof-spec mono">0–4095 adım • Ölü Bölge 20 / 35</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>ADIM 3: KARANLIK ODA ÖLÜ BÖLGE AYARI</h2>
+            <span id="dz-test-badge" class="tac-badge mono">NORMAL</span>
+          </div>
+          <p class="section-guide">MOSFET çok düşük PWM sinyallerinde hiç yanmaz. "Ölü Bölge", LED'in yanmaya başladığı ilk eşiği atlayarak en kısık seviyede bile anında pürüzsüz parlamasını sağlar.</p>
+
+          <div class="dz-telemetry mono">
+            <div><span class="muted">ÖLÜ BÖLGE</span><strong id="dz-raw-readout">115 / 8191</strong></div>
+            <div><span class="muted">DARBE SÜRESİ</span><strong id="dz-us-readout">1.56 µs</strong></div>
+            <div><span class="muted">PERİYOT</span><strong id="dz-pct-readout">%1.40</strong></div>
+            <div><span class="muted">CANLI DUTY</span><strong id="lab-live-duty">0</strong></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-deadzoneRaw">Ölü Bölge Değeri</label>
+              <span class="mono val-readout" id="val-deadzoneRaw">115 tick</span>
+            </div>
+            <input type="range" id="cfg-deadzoneRaw" min="0" max="450" step="1" value="115">
+          </div>
+
+          <div class="step-row">
+            <button type="button" class="btn-step mono" data-dz-delta="-5">-5</button>
+            <button type="button" class="btn-step mono" data-dz-delta="-1">-1</button>
+            <button type="button" class="btn-step mono" data-dz-delta="1">+1</button>
+            <button type="button" class="btn-step mono" data-dz-delta="5">+5</button>
+            <button type="button" id="btn-dz-default" class="btn-step btn-step-reset mono">VARSAYILAN</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-dz-hold" class="btn-tactical btn-crimson">
+              <strong id="btn-dz-hold-lbl">ÖLÜ BÖLGEYİ SABİT TUT</strong>
+              <small>Karanlık odada ilk ışığı bul</small>
+            </button>
+            <button type="button" id="btn-ramp-test" class="btn-tactical btn-pine">
+              <strong>6 SN ALT-UÇ TESTİ</strong>
+              <small>Kısık geçiş pürüzsüzlüğünü gör</small>
+            </button>
+          </div>
+
+          <details class="sub-drawer">
+            <summary>Gelişmiş: Optik Gamma Eğrisi (Varsayılan 2.40 idealdir)</summary>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="cfg-gammaExponent">Gamma Üssü (Göz Doğrusallaştırma)</label>
+                <span class="mono val-readout" id="val-gammaExponent">2.40</span>
+              </div>
+              <p class="ctrl-hint">2.2–2.6 arası insan gözü için en doğal nefes ve kalp atışı geçişini verir.</p>
+              <input type="range" id="cfg-gammaExponent" min="1.0" max="3.5" step="0.05" value="2.4">
+            </div>
+            <div class="curve-wrap">
+              <canvas id="gamma-canvas" width="480" height="100" aria-label="Gamma Eğrisi"></canvas>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SEKME 4: SİSTEM, PİL, DOKUNMATİK, WI-FI & GÜNCELLEME
+           =================================================================== -->
+      <section id="panel-system" class="tab-panel" role="tabpanel" aria-labelledby="tab-system" hidden>
+        <!-- CCG Görev Raporu Kartı (Fuar Sonu Paylaşılabilir Dossier PNG) -->
+        <div class="card report-card-glow">
+          <div class="card-head">
+            <h2>CCG GÖREV RAPORU KARTI</h2>
+            <span id="report-rank-badge" class="tac-badge badge-crimson mono">S-RATE DOSYA</span>
+          </div>
+          <p class="section-guide">Fuar veya etkinlik sonunda toplam çalışma süresi, savurma, çarpışma, zirve RC öfkesi ve güç verilerini resmi <strong>CCG Doujima1/2 Rapor Kartı (1080×1350 PNG)</strong> olarak galeriye kaydet veya paylaş.</p>
+
+          <div class="form-grid">
+            <div>
+              <label for="report-mission-name" class="ctrl-label">Operasyon / Fuar Adı</label>
+              <input type="text" id="report-mission-name" maxlength="34" value="20. BÖLGE // FUAR OPERASYONU">
+            </div>
+            <div>
+              <label for="report-agent-name" class="ctrl-label">Soruşturmacı Adı</label>
+              <input type="text" id="report-agent-name" maxlength="24" value="K. AMON">
+            </div>
+          </div>
+
+          <div class="report-preview-frame">
+            <canvas id="ccg-report-canvas" width="1080" height="1350" aria-label="CCG Görev Raporu Kartı Önizleme"></canvas>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-report-save" class="btn-tactical btn-crimson">
+              <strong>GALERİYE KAYDET</strong>
+              <small>Yüksek kalite PNG indir</small>
+            </button>
+            <button type="button" id="btn-report-share" class="btn-tactical btn-pine">
+              <strong>RAPORU PAYLAŞ</strong>
+              <small>Instagram / WhatsApp</small>
+            </button>
+          </div>
+          <button type="button" id="btn-report-refresh" class="btn-tactical btn-neutral btn-full">
+            <strong>CANLI VERİLERLE KARTI TAZELE</strong>
+            <small>Anlık sayaçlar, zirve öfke ve pil verisini karta basar</small>
+          </button>
+        </div>
+
+        <!-- Dokunmatik (TTP223) Rehberi ve Ayarları -->
+        <div class="card">
+          <div class="card-head">
+            <h2>DOKUNMATİK SAP (TTP223) REHBERİ</h2>
+            <span id="touch-state-badge" class="tac-badge mono">BOŞTA</span>
+          </div>
+
+          <div class="guide-callout guide-compact">
+            <strong>Standart Modda Sap Üzerindeki Hareketler:</strong>
+            <ul>
+              <li><strong>1× Kısa Dokunuş:</strong> 5 ışık modu arasında sırayla geçiş yapar.</li>
+              <li><strong>2× Çift Dokunuş:</strong> 4 saniyelik <em>Aşırı Güç (Overdrive)</em> patlaması başlatır.</li>
+              <li><strong>2 sn Basılı Tut → Bırak:</strong> Quinque'yi yumuşakça <em>Uyandırır / Kapatır</em>.</li>
+              <li><strong>5 sn Basılı Tut:</strong> Pil tasarrufu için <em>Wi-Fi'yi Kapatır / Geri Açar</em> (çift göz kırpar).</li>
+            </ul>
+          </div>
+
+          <div class="seg-control" role="group" aria-label="Dokunmatik Mod">
+            <button type="button" class="seg-btn active" data-touch="0">
+              <strong>Standart Hareketler</strong>
+              <span class="mono">Tek / Çift / 2 sn / 5 sn</span>
+            </button>
+            <button type="button" class="seg-btn" data-touch="1">
+              <strong>Tutunca Uyan (Kavrama)</strong>
+              <span class="mono">Sapı tuttuğun sürece yanar, bırakınca söner</span>
+            </button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-autoSleepMinutes">Hareketsiz Kalınca Otomatik Uyku</label>
+              <span class="mono val-readout" id="val-autoSleepMinutes">KAPALI</span>
+            </div>
+            <p class="ctrl-hint">Belirlediğin dakika boyunca hiç hareket/dokunma olmazsa pili korumak için kendini kapatır.</p>
+            <input type="range" id="cfg-autoSleepMinutes" min="0" max="120" step="5" value="0">
+          </div>
+        </div>
+
+        <!-- 4S Batarya -->
+        <div class="card">
+          <div class="card-head">
+            <h2>4S PİL DURUMU VE KORUMA</h2>
+            <span id="batt-state-badge" class="tac-badge mono">KONTROL EDİLİYOR</span>
+          </div>
+          <div class="diag-grid mono">
+            <div class="diag-cell"><span>PAKET VOLTAJI</span><strong id="sys-bat-v">--.- V</strong></div>
+            <div class="diag-cell"><span>DOLULUK</span><strong id="sys-bat-p">--%</strong></div>
+            <div class="diag-cell"><span>TAHMİNİ KALAN SÜRE</span><strong id="sys-bat-rem">-- sa -- dk</strong></div>
+            <div class="diag-cell"><span>ANLIK GÜÇ</span><strong id="sys-bat-w">-.-- W</strong></div>
+            <div class="diag-cell"><span>GPIO 34 ADC</span><strong id="sys-adc-v">-.--- V</strong></div>
+            <div class="diag-cell"><span>BÖLÜCÜ</span><strong>100kΩ / 10kΩ</strong></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="cfg-battCapacityMah">4S Pil Kapasitesi (Kalan Süre Hesabı İçin)</label>
+              <span class="mono val-readout" id="val-battCapacityMah">2600 mAh</span>
+            </div>
+            <p class="ctrl-hint">Kullandığın 18650 hücrelerin kapasitesini seç (4S1P standart pil için 2600–3000 mAh, 4S2P için 5200 mAh).</p>
+            <input type="range" id="cfg-battCapacityMah" min="1000" max="10000" step="100" value="2600">
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <label for="cfg-battEcoEnabled" class="ctrl-label">Pil Bitmeye Yakın Eko Kısma (&lt; 12.4V)</label>
+              <p class="ctrl-hint">Pil 12.4V altına inerse parlaklığı %40'a çekerek etkinlik sonuna kadar dayanmasını sağlar.</p>
+            </div>
+            <input type="checkbox" role="switch" id="cfg-battEcoEnabled" class="tac-switch" checked>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <label for="cfg-battShowUi" class="ctrl-label">Üst Barda Pil Göstergesini Göster</label>
+              <p class="ctrl-hint">Kapalıyken bölücü bağlı değilse üstteki pil kutusu otomatik gizlenir.</p>
+            </div>
+            <input type="checkbox" role="switch" id="cfg-battShowUi" class="tac-switch" checked>
+          </div>
+
+          <details class="sub-drawer">
+            <summary>Multimetre Voltaj Kalibrasyonu (İsteğe Bağlı)</summary>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="cfg-battCalMultiplier">Kalibrasyon Çarpanı</label>
+                <span class="mono val-readout" id="val-battCalMultiplier">1.000×</span>
+              </div>
+              <p class="ctrl-hint">Ekrandaki voltaj multimetreden biraz farklıysa buradan eşitle.</p>
+              <input type="range" id="cfg-battCalMultiplier" min="0.85" max="1.15" step="0.002" value="1.0">
+            </div>
+          </details>
+        </div>
+
+        <!-- Wi-Fi AP + STA -->
+        <div class="card">
+          <div class="card-head">
+            <h2>ÇİFT MODLU WI-FI (AP + HOTSPOT)</h2>
+            <span id="wifi-sta-badge" class="tac-badge mono">BAĞIMSIZ AP</span>
+          </div>
+          <p class="section-guide"><strong>AP Ağı:</strong> Dışarıda internet olmadan doğrudan telefonunla bağlanacağın ESP32 ağı. <strong>STA Ağı:</strong> Telefon hotspot'un veya ev Wi-Fi'n (kablosuz güncelleme için).</p>
+
+          <form id="wifi-form" class="wifi-form">
+            <div class="form-grid">
+              <div>
+                <label for="cfg-apSsid" class="ctrl-label">ESP32 Kendi Ağ Adı (AP)</label>
+                <input type="text" id="cfg-apSsid" maxlength="32" value="doujima1/2" required>
+              </div>
+              <div>
+                <label for="cfg-apPass" class="ctrl-label">AP Şifresi (≥8 karakter)</label>
+                <input type="password" id="cfg-apPass" maxlength="64" placeholder="Şifresiz için boş bırak" autocomplete="off">
+              </div>
+              <div>
+                <label for="cfg-staSsid" class="ctrl-label">Bağlanacağı Hotspot / Ev Wi-Fi</label>
+                <input type="text" id="cfg-staSsid" maxlength="32" placeholder="örn. Telefon-Hotspot" autocomplete="off">
+              </div>
+              <div>
+                <label for="cfg-staPass" class="ctrl-label">Hotspot / Ev Wi-Fi Şifresi</label>
+                <input type="password" id="cfg-staPass" maxlength="64" placeholder="Wi-Fi şifresi" autocomplete="off">
+              </div>
+            </div>
+            <button type="submit" class="btn-tactical btn-pine btn-full">
+              <strong>WI-FI AYARLARINI KAYDET VE UYGULA</strong>
+              <small>Hotspot kapalı olsa bile AP 192.168.4.1 adresinde çalışmaya devam eder</small>
+            </button>
+          </form>
+        </div>
+
+        <!-- Web OTA -->
+        <div class="card">
+          <div class="card-head">
+            <h2>KABLOSUZ YAZILIM GÜNCELLE (OTA)</h2>
+            <span class="mono muted">ÇİFT SLOT KORUMALI</span>
+          </div>
+          <p class="section-guide">Yeni <code>firmware.bin</code> dosyasını seçip yükle; hem yazılım hem web sitesi tek seferde kablosuz güncellenir.</p>
+
+          <div id="ota-dropzone" class="ota-dropzone" tabindex="0" role="button" aria-label="firmware.bin seç">
+            <input type="file" id="ota-file" accept=".bin,application/octet-stream" hidden>
+            <svg class="ota-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 16V4m0 0l-4 4m4-4l4 4"/>
+              <path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/>
+            </svg>
+            <strong id="ota-file-label">firmware.bin dosyasını seç veya bırak</strong>
+            <small id="ota-file-meta" class="mono muted">0xE9 imaj doğrulamalı • Hatalı yazılımda otomatik geri dönüş</small>
+          </div>
+
+          <div class="ota-progress-wrap" id="ota-progress-wrap" hidden>
+            <div class="ota-progress-head mono">
+              <span id="ota-status-text">Yükleniyor...</span>
+              <strong id="ota-pct-text">0%</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-crimson" id="ota-bar"></div></div>
+          </div>
+
+          <button type="button" id="btn-ota-flash" class="btn-tactical btn-crimson btn-full" disabled>
+            <strong>YAZILIMI WI-FI ÜZERİNDEN YÜKLE</strong>
+            <small>Yükleme bitince ESP32 otomatik yeniden başlar</small>
+          </button>
+        </div>
+
+        <!-- Tanılama & Bakım -->
+        <div class="card">
+          <div class="card-head">
+            <h2>CİHAZ BİLGİLERİ VE BAKIM</h2>
+            <span id="diag-ver" class="mono muted">v2.0.0</span>
+          </div>
+          <div class="diag-grid mono">
+            <div class="diag-cell"><span>OTA SLOTU</span><strong id="diag-part">app0</strong></div>
+            <div class="diag-cell"><span>BOŞ BELLEK</span><strong id="diag-heap">-- KB</strong></div>
+            <div class="diag-cell"><span>ÇALIŞMA SÜRESİ</span><strong id="diag-up">00:00:00</strong></div>
+            <div class="diag-cell"><span>STA SİNYAL</span><strong id="diag-rssi">-- dBm</strong></div>
+            <div class="diag-cell"><span>AP ADRESİ</span><strong id="diag-apip">192.168.4.1</strong></div>
+            <div class="diag-cell"><span>HOTSPOT IP</span><strong id="diag-staip">Bağlı Değil</strong></div>
+            <div class="diag-cell"><span>OTURUM SAVURMA</span><strong id="diag-swc">0</strong></div>
+            <div class="diag-cell"><span>OTURUM ÇARPIŞMA</span><strong id="diag-clc">0</strong></div>
+            <div class="diag-cell"><span>ZİRVE RC ÖFKESİ</span><strong id="diag-pkrg">%0</strong></div>
+            <div class="diag-cell"><span>ZİRVE GÜÇ</span><strong id="diag-pkw">0.00 W</strong></div>
+          </div>
+          <button type="button" id="btn-reset-stats" class="btn-tactical btn-neutral btn-full">
+            <strong>OTURUM SAYAÇLARINI SIFIRLA</strong>
+            <small>Savurma ve çarpışma sayısını sıfırlar</small>
+          </button>
+          <div class="btn-row divider-top">
+            <button type="button" id="btn-reboot" class="btn-tactical btn-neutral">
+              <strong>YENİDEN BAŞLAT</strong>
+              <small>ESP32'yi tazele</small>
+            </button>
+            <button type="button" id="btn-factory-reset" class="btn-tactical btn-danger">
+              <strong>FABRİKA AYARLARI</strong>
+              <small>Tüm ayarları sıfırla</small>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-host" class="toast-host" role="status" aria-live="polite"></div>
+
+  <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
+    <h1 id="confirm-title" class="dialog-title">İşlemi Onayla</h1>
+    <p id="confirm-body" class="dialog-body"></p>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" class="btn-dialog btn-cancel" autofocus>İptal</button>
+      <button value="confirm" id="confirm-ok-btn" class="btn-dialog btn-confirm">Devam Et</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

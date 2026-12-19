@@ -1,0 +1,19 @@
+# Build outputs & compiled APKs
+build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Local signing keystores (auto-generated locally by build_apk.sh)
+*.jks
+*.keystore
+
+# IDE & OS artifacts
+.idea/
+.gradle/
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*~

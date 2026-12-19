@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg_obsidian</item>
+        <item name="android:colorPrimary">@color/crimson</item>
+        <item name="android:colorPrimaryDark">@color/bg_obsidian</item>
+        <item name="android:colorAccent">@color/crimson</item>
+        <item name="android:statusBarColor">@color/bg_obsidian</item>
+        <item name="android:navigationBarColor">@color/bg_obsidian</item>
+    </style>
+    <color name="bg_obsidian">#090A0D</color>
+    <color name="crimson">#E50914</color>
+</resources>
